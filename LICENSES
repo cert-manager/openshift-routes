@@ -80,6 +80,7 @@ github.com/monochromegane/go-gitignore,MIT
 github.com/munnerz/goautoneg,BSD-3-Clause
 github.com/openshift/api/route/v1,Apache-2.0
 github.com/openshift/client-go/route,Apache-2.0
+github.com/pandatix/go-abnf,MIT
 github.com/peterbourgon/diskv,MIT
 github.com/pmezard/go-difflib/difflib,BSD-3-Clause
 github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil,BSD-3-Clause
