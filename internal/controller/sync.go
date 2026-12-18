@@ -496,15 +496,13 @@ func (r *RouteController) buildNextCert(ctx context.Context, route *routev1.Rout
 	// Build the Certificate resource with the collected information
 	// https://cert-manager.io/docs/usage/certificate/
 	cert := &cmapi.Certificate{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      safeKubernetesNameAppend(route.Name, "cert"),
-			Namespace: route.Namespace,
-			OwnerReferences: []metav1.OwnerReference{
-				*metav1.NewControllerRef(
-					route,
-					routev1.GroupVersion.WithKind("Route"),
-				),
-			},
+		Name:      safeKubernetesNameAppend(route.Name, "cert"),
+		Namespace: route.Namespace,
+		OwnerReferences: []metav1.OwnerReference{
+			*metav1.NewControllerRef(
+				route,
+				routev1.GroupVersion.WithKind("Route"),
+			),
 		},
 		Spec: cmapi.CertificateSpec{
 			SecretName:           secretName,

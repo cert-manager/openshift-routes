@@ -33,41 +33,41 @@ func Test_shouldReconcile(t *testing.T) {
 	}{
 		{
 			name: "should reconcile with cert-manager.io/issuer-name annotation",
-			given: &routev1.Route{ObjectMeta: metav1.ObjectMeta{
+			given: &routev1.Route{
 				Annotations: map[string]string{
 					"cert-manager.io/issuer-name": "test",
-				}},
+				},
 			},
 			want: true,
 		},
 		{
 			name: "should sync with cert-manager.io/issuer annotation",
-			given: &routev1.Route{ObjectMeta: metav1.ObjectMeta{
+			given: &routev1.Route{
 				Annotations: map[string]string{
 					"cert-manager.io/issuer": "test",
-				}},
+				},
 			},
 			want: true,
 		},
 		{
 			name: "should not sync when Route owned by Ingress",
-			given: &routev1.Route{ObjectMeta: metav1.ObjectMeta{
+			given: &routev1.Route{
 				OwnerReferences: []metav1.OwnerReference{
 					{
 						Kind: "Ingress",
 					},
-				}},
+				},
 			},
 			want: false,
 		},
 		{
 			name: "should not sync when Route owned by Ingress",
-			given: &routev1.Route{ObjectMeta: metav1.ObjectMeta{
+			given: &routev1.Route{
 				OwnerReferences: []metav1.OwnerReference{
 					{
 						Kind: "Ingress",
 					},
-				}},
+				},
 			},
 			want: false,
 		},

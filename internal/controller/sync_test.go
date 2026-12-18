@@ -88,12 +88,10 @@ func TestRoute_hasValidCertificate(t *testing.T) {
 		{
 			name: "valid and up-to-date ecdsa cert is OK",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -112,14 +110,12 @@ func TestRoute_hasValidCertificate(t *testing.T) {
 		{
 			name: "route with renew-before annotation overrides the default 2/3 lifetime behaviour",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:  "some-issuer",
-						cmapi.RenewBeforeAnnotationKey: "1680h",
-					},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:  "some-issuer",
+					cmapi.RenewBeforeAnnotationKey: "1680h",
 				},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
@@ -139,12 +135,10 @@ func TestRoute_hasValidCertificate(t *testing.T) {
 		{
 			name: "expiring soon ecdsa cert triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -163,12 +157,10 @@ func TestRoute_hasValidCertificate(t *testing.T) {
 		{
 			name: "cert not matching key triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -187,12 +179,10 @@ func TestRoute_hasValidCertificate(t *testing.T) {
 		{
 			name: "junk data in key triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -213,12 +203,10 @@ SOME GARBAGE
 		{
 			name: "missing private key triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -236,12 +224,10 @@ SOME GARBAGE
 		{
 			name: "junk data in cert triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -268,12 +254,10 @@ SOME GARBAGE
 		{
 			name: "missing cert triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -290,12 +274,10 @@ SOME GARBAGE
 		{
 			name: "missing tls config triggers a renewal",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-host.some-domain.tld",
 				},
@@ -307,12 +289,10 @@ SOME GARBAGE
 		{
 			name: "route with changed hostname",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Host: "some-other-host.some-domain.tld",
 					TLS: &routev1.TLSConfig{
@@ -333,12 +313,10 @@ SOME GARBAGE
 		{
 			name: "route with subdomain",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:              "some-uninitialized-route",
-					Namespace:         "some-namespace",
-					CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
-					Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
-				},
+				Name:              "some-uninitialized-route",
+				Namespace:         "some-namespace",
+				CreationTimestamp: metav1.Time{Time: time.Now().Add(-time.Hour * 24 * 30)},
+				Annotations:       map[string]string{cmapi.IssuerNameAnnotationKey: "some-issuer"},
 				Spec: routev1.RouteSpec{
 					Subdomain: "sub-domain",
 				},
@@ -425,13 +403,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "Basic test with duration and hostname",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.DurationAnnotationKey:   "42m",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.DurationAnnotationKey:   "42m",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -452,10 +428,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: 42 * time.Minute},
 					DNSNames:   domainSlice,
@@ -470,12 +444,10 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "Basic test with long route name",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      reallyLongRouteName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-					},
+				Name:      reallyLongRouteName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -496,10 +468,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      reallyLongCertName,
-					Namespace: "some-namespace",
-				},
+				Name:      reallyLongCertName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -514,13 +484,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "Basic test with issuer name + kind",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.IssuerKindAnnotationKey: "SomeIssuer",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.IssuerKindAnnotationKey: "SomeIssuer",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -541,10 +509,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -564,14 +530,12 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "Basic test with issuer name, kind + group",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
-						cmapi.IssuerKindAnnotationKey:  "SomeIssuer",
-						cmapi.IssuerGroupAnnotationKey: "group.example.com",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
+					cmapi.IssuerKindAnnotationKey:  "SomeIssuer",
+					cmapi.IssuerGroupAnnotationKey: "group.example.com",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -592,10 +556,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -616,14 +578,12 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "Basic test with alternate ingress issuer name annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IngressIssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.IssuerKindAnnotationKey:        "Issuer",
-						cmapi.IssuerGroupAnnotationKey:       "external-issuer.io",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IngressIssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.IssuerKindAnnotationKey:        "Issuer",
+					cmapi.IssuerGroupAnnotationKey:       "external-issuer.io",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -644,10 +604,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -668,12 +626,10 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With subdomain and multiple ICs",
 			route: &routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
 				},
 				Spec: routev1.RouteSpec{
 					Subdomain: "some-sub-domain",
@@ -711,10 +667,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 				},
 			},
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
@@ -733,13 +687,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With ECDSA private key algorithm annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -760,10 +712,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -782,14 +732,12 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With ECDSA P-384 private key algorithm and size annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
-						cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(384),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
+					cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(384),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -810,10 +758,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -833,14 +779,12 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With ECDSA P-521 private key algorithm and size annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
-						cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(521),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.ECDSAKeyAlgorithm),
+					cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(521),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -861,10 +805,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -884,13 +826,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With RSA private key algorithm annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.RSAKeyAlgorithm),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.RSAKeyAlgorithm),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -911,10 +851,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -933,14 +871,12 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With RSA 3072 private key algorithm and size annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.RSAKeyAlgorithm),
-						cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(3072),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.RSAKeyAlgorithm),
+					cmapi.PrivateKeySizeAnnotationKey:      strconv.Itoa(3072),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -961,10 +897,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -984,13 +918,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With Ed25519 private key algorithm and size annotation",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
-						cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.Ed25519KeyAlgorithm),
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:          "self-signed-issuer",
+					cmapi.PrivateKeyAlgorithmAnnotationKey: string(cmapi.Ed25519KeyAlgorithm),
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1011,10 +943,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
@@ -1033,21 +963,19 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With subject annotations",
 			route: &routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
 
-						cmapi.SubjectOrganizationsAnnotationKey:       "Company 1,Company 2",
-						cmapi.SubjectOrganizationalUnitsAnnotationKey: "Tech Division,Other Division",
-						cmapi.SubjectCountriesAnnotationKey:           "Country 1,Country 2",
-						cmapi.SubjectProvincesAnnotationKey:           "Province 1,Province 2",
-						cmapi.SubjectStreetAddressesAnnotationKey:     "123 Example St,456 Example Ave",
-						cmapi.SubjectLocalitiesAnnotationKey:          "City 1,City 2",
-						cmapi.SubjectPostalCodesAnnotationKey:         "123ABC,456DEF",
-						cmapi.SubjectSerialNumberAnnotationKey:        "10978342379280287615",
-					},
+					cmapi.SubjectOrganizationsAnnotationKey:       "Company 1,Company 2",
+					cmapi.SubjectOrganizationalUnitsAnnotationKey: "Tech Division,Other Division",
+					cmapi.SubjectCountriesAnnotationKey:           "Country 1,Country 2",
+					cmapi.SubjectProvincesAnnotationKey:           "Province 1,Province 2",
+					cmapi.SubjectStreetAddressesAnnotationKey:     "123 Example St,456 Example Ave",
+					cmapi.SubjectLocalitiesAnnotationKey:          "City 1,City 2",
+					cmapi.SubjectPostalCodesAnnotationKey:         "123ABC,456DEF",
+					cmapi.SubjectSerialNumberAnnotationKey:        "10978342379280287615",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1067,10 +995,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 				},
 			},
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					Usages:     []cmapi.KeyUsage{cmapi.UsageServerAuth, cmapi.UsageDigitalSignature, cmapi.UsageKeyEncipherment},
@@ -1096,13 +1022,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom URI SAN",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.URISANAnnotationKey:     "spiffe://example.com/myuri",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.URISANAnnotationKey:     "spiffe://example.com/myuri",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1123,10 +1047,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1143,13 +1065,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With extra DNS names",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.AltNamesAnnotationKey:   "example.com,another.example.com",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.AltNamesAnnotationKey:   "example.com,another.example.com",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1170,10 +1090,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					IsCA:       false,
@@ -1189,13 +1107,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom IPv4 address",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.IPSANAnnotationKey:      "169.50.50.50",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.IPSANAnnotationKey:      "169.50.50.50",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1216,10 +1132,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1236,13 +1150,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom IPv6 address",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.IPSANAnnotationKey:      "2a02:ec80:300:ed1a::1",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.IPSANAnnotationKey:      "2a02:ec80:300:ed1a::1",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1263,10 +1175,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1283,13 +1193,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom mixed IP addresses",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.IPSANAnnotationKey:      "169.50.50.50,2a02:ec80:300:ed1a::1,::ffff:192.168.0.1",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.IPSANAnnotationKey:      "169.50.50.50,2a02:ec80:300:ed1a::1,::ffff:192.168.0.1",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1310,10 +1218,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1330,13 +1236,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom emails",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.EmailsAnnotationKey:     "test@example.com,hello@example.com",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.EmailsAnnotationKey:     "test@example.com,hello@example.com",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1357,10 +1261,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1377,17 +1279,15 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With all SAN fields",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
 
-						cmapi.AltNamesAnnotationKey: "example.com,another.example.com",
-						cmapi.URISANAnnotationKey:   "spiffe://example.com/myuri",
-						cmapi.IPSANAnnotationKey:    "169.50.50.50,2a02:ec80:300:ed1a::1,::ffff:192.168.0.1",
-						cmapi.EmailsAnnotationKey:   "test@example.com,hello@example.com",
-					},
+					cmapi.AltNamesAnnotationKey: "example.com,another.example.com",
+					cmapi.URISANAnnotationKey:   "spiffe://example.com/myuri",
+					cmapi.IPSANAnnotationKey:    "169.50.50.50,2a02:ec80:300:ed1a::1,::ffff:192.168.0.1",
+					cmapi.EmailsAnnotationKey:   "test@example.com,hello@example.com",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1408,10 +1308,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					IsCA:       false,
@@ -1430,13 +1328,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "With custom renewBefore",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
-						cmapi.RenewBeforeAnnotationKey: "30m",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
+					cmapi.RenewBeforeAnnotationKey: "30m",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1457,10 +1353,8 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 			},
 				true),
 			want: &cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      certName,
-					Namespace: "some-namespace",
-				},
+				Name:      certName,
+				Namespace: "some-namespace",
 				Spec: cmapi.CertificateSpec{
 					Duration:   &metav1.Duration{Duration: DefaultCertificateDuration},
 					DNSNames:   domainSlice,
@@ -1477,12 +1371,10 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "missing issuer-name is an error",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.RenewBeforeAnnotationKey: "30m",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.RenewBeforeAnnotationKey: "30m",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1509,13 +1401,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "invalid duration is an error",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
-						cmapi.DurationAnnotationKey:   "not-a-time",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey: "self-signed-issuer",
+					cmapi.DurationAnnotationKey:   "not-a-time",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1542,13 +1432,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "invalid renew-before is an error",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
-						cmapi.RenewBeforeAnnotationKey: "not-a-time",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:  "self-signed-issuer",
+					cmapi.RenewBeforeAnnotationKey: "not-a-time",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1575,13 +1463,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "invalid private key size is an error",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:     "self-signed-issuer",
-						cmapi.PrivateKeySizeAnnotationKey: "not-a-number",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:     "self-signed-issuer",
+					cmapi.PrivateKeySizeAnnotationKey: "not-a-number",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1608,13 +1494,11 @@ func TestRoute_buildNextCertificate(t *testing.T) {
 		{
 			name: "invalid revision history limit is an error",
 			route: generateRouteStatus(&routev1.Route{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      routeName,
-					Namespace: "some-namespace",
-					Annotations: map[string]string{
-						cmapi.IssuerNameAnnotationKey:           "self-signed-issuer",
-						cmapi.RevisionHistoryLimitAnnotationKey: "not-a-number",
-					},
+				Name:      routeName,
+				Namespace: "some-namespace",
+				Annotations: map[string]string{
+					cmapi.IssuerNameAnnotationKey:           "self-signed-issuer",
+					cmapi.RevisionHistoryLimitAnnotationKey: "not-a-number",
 				},
 				Spec: routev1.RouteSpec{
 					Host: domain,
@@ -1709,11 +1593,9 @@ func TestGetCertificateForRoute(t *testing.T) {
 	expectedSecretName := safeKubernetesNameAppend(routeName, "tls")
 
 	route := &routev1.Route{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      routeName,
-			Namespace: routeNamespace,
-			UID:       routeUID,
-		},
+		Name:      routeName,
+		Namespace: routeNamespace,
+		UID:       routeUID,
 	}
 
 	// validOwnerRef is what buildNextCert writes via metav1.NewControllerRef.
@@ -1735,12 +1617,10 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "controller-created certificate is adopted",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:            safeKubernetesNameAppend(routeName, "cert"),
-					Namespace:       routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{validOwnerRef},
-				},
-				Spec: cmapi.CertificateSpec{SecretName: expectedSecretName},
+				Name:            safeKubernetesNameAppend(routeName, "cert"),
+				Namespace:       routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{validOwnerRef},
+				Spec:            cmapi.CertificateSpec{SecretName: expectedSecretName},
 			}},
 			wantName: safeKubernetesNameAppend(routeName, "cert"),
 		},
@@ -1752,17 +1632,15 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "forged ownerRef with Controller=nil is rejected",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "forged",
-					Namespace: routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{{
-						APIVersion: routev1.GroupVersion.String(),
-						Kind:       "Route",
-						Name:       routeName,
-						UID:        routeUID,
-						// Controller deliberately omitted (nil)
-					}},
-				},
+				Name:      "forged",
+				Namespace: routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{{
+					APIVersion: routev1.GroupVersion.String(),
+					Kind:       "Route",
+					Name:       routeName,
+					UID:        routeUID,
+					// Controller deliberately omitted (nil)
+				}},
 				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
@@ -1770,17 +1648,15 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "forged ownerRef with Controller=false is rejected",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "forged",
-					Namespace: routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{{
-						APIVersion: routev1.GroupVersion.String(),
-						Kind:       "Route",
-						Name:       routeName,
-						UID:        routeUID,
-						Controller: &falseVal,
-					}},
-				},
+				Name:      "forged",
+				Namespace: routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{{
+					APIVersion: routev1.GroupVersion.String(),
+					Kind:       "Route",
+					Name:       routeName,
+					UID:        routeUID,
+					Controller: &falseVal,
+				}},
 				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
@@ -1788,17 +1664,15 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "forged ownerRef with wrong Kind is rejected",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "forged",
-					Namespace: routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{{
-						APIVersion: routev1.GroupVersion.String(),
-						Kind:       "Pod",
-						Name:       routeName,
-						UID:        routeUID,
-						Controller: &trueVal,
-					}},
-				},
+				Name:      "forged",
+				Namespace: routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{{
+					APIVersion: routev1.GroupVersion.String(),
+					Kind:       "Pod",
+					Name:       routeName,
+					UID:        routeUID,
+					Controller: &trueVal,
+				}},
 				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
@@ -1806,17 +1680,15 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "forged ownerRef with wrong APIVersion is rejected",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "forged",
-					Namespace: routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{{
-						APIVersion: "v1",
-						Kind:       "Route",
-						Name:       routeName,
-						UID:        routeUID,
-						Controller: &trueVal,
-					}},
-				},
+				Name:      "forged",
+				Namespace: routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{{
+					APIVersion: "v1",
+					Kind:       "Route",
+					Name:       routeName,
+					UID:        routeUID,
+					Controller: &trueVal,
+				}},
 				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
@@ -1824,17 +1696,15 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "forged ownerRef with wrong UID is rejected",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:      "forged",
-					Namespace: routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{{
-						APIVersion: routev1.GroupVersion.String(),
-						Kind:       "Route",
-						Name:       routeName,
-						UID:        "wrong-uid",
-						Controller: &trueVal,
-					}},
-				},
+				Name:      "forged",
+				Namespace: routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{{
+					APIVersion: routev1.GroupVersion.String(),
+					Kind:       "Route",
+					Name:       routeName,
+					UID:        "wrong-uid",
+					Controller: &trueVal,
+				}},
 				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
@@ -1842,12 +1712,10 @@ func TestGetCertificateForRoute(t *testing.T) {
 		{
 			name: "certificate with unexpected secretName is ignored (not adopted)",
 			certs: []runtime.Object{&cmapi.Certificate{
-				ObjectMeta: metav1.ObjectMeta{
-					Name:            safeKubernetesNameAppend(routeName, "cert"),
-					Namespace:       routeNamespace,
-					OwnerReferences: []metav1.OwnerReference{validOwnerRef},
-				},
-				Spec: cmapi.CertificateSpec{SecretName: "victim-tls"},
+				Name:            safeKubernetesNameAppend(routeName, "cert"),
+				Namespace:       routeNamespace,
+				OwnerReferences: []metav1.OwnerReference{validOwnerRef},
+				Spec:            cmapi.CertificateSpec{SecretName: "victim-tls"},
 			}},
 			wantNil: true,
 		},
@@ -1855,20 +1723,16 @@ func TestGetCertificateForRoute(t *testing.T) {
 			name: "multiple matching certificates returns error",
 			certs: []runtime.Object{
 				&cmapi.Certificate{
-					ObjectMeta: metav1.ObjectMeta{
-						Name:            safeKubernetesNameAppend(routeName, "cert"),
-						Namespace:       routeNamespace,
-						OwnerReferences: []metav1.OwnerReference{validOwnerRef},
-					},
-					Spec: cmapi.CertificateSpec{SecretName: expectedSecretName},
+					Name:            safeKubernetesNameAppend(routeName, "cert"),
+					Namespace:       routeNamespace,
+					OwnerReferences: []metav1.OwnerReference{validOwnerRef},
+					Spec:            cmapi.CertificateSpec{SecretName: expectedSecretName},
 				},
 				&cmapi.Certificate{
-					ObjectMeta: metav1.ObjectMeta{
-						Name:            safeKubernetesNameAppend(routeName, "cert2"),
-						Namespace:       routeNamespace,
-						OwnerReferences: []metav1.OwnerReference{validOwnerRef},
-					},
-					Spec: cmapi.CertificateSpec{SecretName: expectedSecretName},
+					Name:            safeKubernetesNameAppend(routeName, "cert2"),
+					Namespace:       routeNamespace,
+					OwnerReferences: []metav1.OwnerReference{validOwnerRef},
+					Spec:            cmapi.CertificateSpec{SecretName: expectedSecretName},
 				},
 			},
 			wantErrStr: "multiple matching Certificates",
